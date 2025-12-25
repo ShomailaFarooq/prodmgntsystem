@@ -1,0 +1,11 @@
+<div>
+   <ul>
+        
+        <li *ngFor="let p of prodarr">
+           {{p.pid}}------{{p.pname}}----{{p.pname|slice:0:3}}-----{{p.qty}}----{{p.price}}------>{{p.price/3|number:'1.2-2'}}----{{p.mfgdate}}
+
+        </li>
+      </ul>
+</div>
+
+

@@ -1,0 +1,56 @@
+<div>
+    <div class="container">
+        <div class="row">
+            <div *ngIf="adflag=='a'" class="col-md-6 offset-md-3 offset-md-3"> 
+                <h1>Add Product Data</h1>
+                
+            </div> 
+            <div *ngIf="adflag=='e'" class="col-md-6 offset-md-3 offset-md-3"> 
+                <h1>Update Product Data</h1>
+                </div>
+         </div>
+         <div class="row">
+            <div class="col-md-6 offset-md-3 offset-md-3">
+            <!-- <div class="row">
+            <div class="col-md-6 offset-md-3 offset-md-3"> -->
+            <form #pform="ngForm" >
+                <div *ngIf="adflag=='e'"  class="form-group">
+                    <label for="id">Product Id</label>
+                    <input type="text" class="form-control" id="id" name="id"  placeholder="Enter id" [(ngModel)]="pid" readonly>  
+                  </div>
+                  <div *ngIf="adflag=='a'" class="form-group">
+                    <label for="id">Product Id</label>
+                    <input type="text" class="form-control" id="id" name="id"  placeholder="Enter id" [(ngModel)]="pid">  
+                  </div>
+                  <div class="form-group">
+                    <label for="name">Product Name</label>
+                    <input type="text" class="form-control" #nm="ngModel" id="name" name="name" placeholder="Enter name" [(ngModel)]="pname"
+                    required minlength="3">
+                    <div *ngIf="nm.errors && (nm.touched || nm.dirty)">>div [hidden]=!nm.errors.required>pls enter name</div>
+                    <div [hidden]=!nm.errors.minlength>pls enter minimum 3 character
+                    </div>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="qty">Product Quantity</label>
+                    <input type="text" class="form-control" id="qty" name="qty" placeholder="Enter quantity" [(ngModel)]="qty">
+                  </div>
+                  <div class="form-group">
+                    <label for="price">Product Price</label>
+                    <input type="text" class="form-control" id="price" name="price" placeholder="Enter price" [(ngModel)]="price">
+                  </div>
+                  <div class="form-group">
+                    <label for="dt">Product Mfg Date</label>
+                    <input type="date" class="form-control" id="dt" name="dt" placeholder="Enter date" [(ngModel)]="mfgdate">
+                  </div>
+                  <div *ngIf="adflag=='a'">
+                  <button type="button" class="btn btn-primary" (click)="addProduct()">Add Product</button>
+                </div>
+                <div *ngIf="adflag=='e'">
+                    <button type="button" class="btn btn-primary" (click)="updateProduct()">Update Product</button>
+                  </div>
+            </form>
+            </div>
+        </div>
+      </div>
+</div>
